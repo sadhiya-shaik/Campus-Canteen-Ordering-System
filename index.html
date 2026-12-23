@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Campus Bites - Canteen Ordering System</title>
+
+        <link rel="stylesheet" href="css/header.css">
+        
+        
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776</button>
+            <div class="logo">
+                <h2>Campus Bites</h2>
+            </div>
+
+            <nav id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#variables">Variables & Scope</a>
+                <a href="#functions">Functions</a>
+                <a href="#events">Events</a>
+                <a href="#triggers">Event Triggers</a>
+                <a href="#popups">Popup Boxes</a>
+                <a href="#menu">Food Menu & Cart</a>
+            </nav>
+
+            <a href="#menu" class="cart-shortcut">
+                Cart (<span id="headerCartCount">0</span>)
+            </a>
+        </header>
+        <section id="variable">
+            <h2>Variable and scope</h2>
+            <div>
+                <button onclick="showVariables()">variables</button>
+                <div id="variableOutput"></div>
+            </div>
+            <div>
+                <button onclick="showScope()">scope</button>
+                <div id="scopeOutput"></div>
+            </div>
+        </section>
+
+    <section id="functions">
+        <h2>JavaScript Functions</h2>
+        <h3>Types of Functions</h3>
+
+        <button onclick="showFunction('declaration')">
+            Function Declaration
+        </button>
+
+        <button onclick="showFunction('expression')">
+            Function Expression
+        </button>
+
+        <button onclick="showFunction('arrow')">
+            Arrow Function
+        </button>
+
+        <button onclick="showFunction('anonymous')">
+            Anonymous Function
+        </button>
+
+        <button onclick="showFunction('iife')">
+            IIFE
+        </button>
+
+        <div id="functionDetails"></div>
+
+        <div id="functionOutput"></div>
+
+           
+
+    </section>
+
+        <script src="js/variables-scope.js"></script>
+        <script src="js/function.js"></script>
+    </body>
+</html>
