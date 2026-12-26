@@ -1,0 +1,91 @@
+let cart = [];
+
+const cartItems = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+const cartMessage = document.getElementById("cartMessage");
+function displayCart(){
+    cartItems.innerHTML = "";
+    let totalAmount = 0;
+    let totalQuantity = 0;
+    if(cart.lenth == 0){
+        cartItems.innerHTML = '<p>your cart is empty</p>'
+    }
+    cart.forEach(function (item, index){
+        totalAmount += item.price * item.quantity;
+        totalQuantity += item.quantity;
+        
+        let row = document.createElement("div");
+        row.className = "cart-row";
+
+        let details = document.createElement("div");
+        let name = document.createElement("strong");
+        name.textContent = item.name;
+        let quantity = document.createElement("small");
+        quantity.textContent = "₹" + item.price + "x" +item.quantity;
+        details.appendChild(name);
+        details.appendChild(quantity);
+        row.appendChild(details);
+        cartItems.appendChild(row);
+       
+    })
+    cartCount.textContent = totalQuantity + (totalQuantity === 1 ? " item" :" items")
+        
+    cartTotal.textContent = "₹" + totalAmount;
+}
+const addButtons = document.querySelectorAll(".add-btn");
+
+addButtons.forEach(function(button){
+    button.addEventListener("click",function(){
+        let foodName = button.dataset.name;
+        let foodPrice = Number(button.dataset.price);
+        let existingItem = cart.find(function (item) {
+            return item.name === foodName;
+        });
+        if (existingItem) {
+            existingItem.quantity++;
+        }
+        else{
+            cart.push({
+                name: foodName,
+                price: foodPrice,
+                quantity: 1
+            });
+        }
+        alert(
+            foodName + " is added to your cart!"
+        )
+        cartMessage.textContent =
+            foodName + " added to your cart.";
+        displayCart();
+    });
+});
+
+const orderBtn = document.getElementById("orderBtn");
+orderBtn.addEventListener("click",function(){
+    let total = 0;
+    if(cart.length === 0){
+        cartMessage.textContent = "Add items to the cart before pacing an order."
+    }
+    cart.forEach(function(item){
+        total += item.price * item.quantity;
+    });
+    confirm(
+        "Order has been placed successfully.\n Total amount : ₹" +total
+    );
+    cart = [];
+    cartMessage.textContent = "Order place successfully.\n Thank You!!"
+    displayCart();
+});
+
+const clearCartBtn = document.getElementById("clearCartBtn");
+clearCartBtn.addEventListener("click",function(){
+    cart=[];
+    alert(
+        "Your cart has been cleared"
+    );
+    cartMessage.textContent="Your shopping cart has been cleared.";
+    displayCart();
+
+});
+displayCart();
