@@ -6,8 +6,8 @@
 
         <title>Campus Bites - Canteen Ordering System</title>
 
-        <link rel="stylesheet" href="css/header.css">
-        <link rel="stylesheet" href="css/food.css">
+        <link rel="stylesheet" href="css/basic-styling.css">
+
         
     </head>
     <body>
@@ -18,12 +18,12 @@
             </div>
 
             <nav id="mainNav">
-                <a href="#home">Home</a>
-                <a href="#variables">Variables & Scope</a>
-                <a href="#functions">Functions</a>
-                <a href="#events">Events</a>
-                <a href="#triggers">Event Triggers</a>
-                <a href="#popups">Popup Boxes</a>
+                <a href="#home">Home |</a>
+                <a href="#variable">Variables & Scope |</a>
+                <a href="#functions">Functions |</a>
+                <a href="#events">Events |</a>
+                <a href="#triggers">Event Triggers |</a>
+                <a href="#popups">Popup Boxes |</a>
                 <a href="#menu">Food Menu & Cart</a>
             </nav>
 
@@ -72,6 +72,94 @@
         <div id="functionOutput"></div>
   
     </section>
+
+    
+
+    <section id="events" class="events-section">
+
+        <h1>JavaScript Events</h1>
+
+        <p class="intro">
+            Events are actions detected by the browser, such as
+            mouse clicks, keyboard input, form submission and
+            changes in HTML elements. JavaScript responds to
+            these events by executing functions.
+        </p>
+
+        <!-- Event Category Buttons -->
+
+        <div class="event-buttons">
+
+            <button onclick="showEvent('mouse')">
+                Mouse Events
+            </button>
+
+            <button onclick="showEvent('keyboard')">
+                Keyboard Events
+            </button>
+
+            <button onclick="showEvent('form')">
+                Form Events
+            </button>
+
+            <button onclick="showEvent('window')">
+                Window & Document Events
+            </button>
+
+        </div>
+
+
+        <!-- Event Description and Examples -->
+
+        <div id="event-content" class="event-content">
+
+            <h2>Explore JavaScript Events</h2>
+
+            <p>
+                Click any button above to learn about different
+                types of JavaScript events and try their examples.
+            </p>
+
+        </div>
+
+    </section>
+
+   
+    <section id="triggers" class="events-section">
+
+        <h1>Programmatically Triggering Events</h1>
+
+        <p class="intro">
+            JavaScript can trigger events automatically without
+            requiring the user to perform an action manually.
+        </p>
+
+        <div class="event-buttons">
+
+            <button onclick="showTrigger('click')">
+                click()
+            </button>
+
+            <button onclick="showTrigger('dispatch')">
+                dispatchEvent()
+            </button>
+
+            <button onclick="showTrigger('custom')">
+                Custom Events
+            </button>
+
+        </div>
+
+        <div id="triggerDetails" class="event-content">
+
+            <h2>Explore Event Triggers</h2>
+
+            <p>Click any button above to see its explanation and example.</p>
+
+        </div>
+
+    </section>
+
 
     <section id="menu">
 
@@ -301,8 +389,12 @@
         </div>
 
     </section>
+
+
     <script src="js/variables-scope.js"></script>
     <script src="js/function.js"></script>
     <script src="js/food_functions.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/triggers.js"></script>
     </body>
 </html>

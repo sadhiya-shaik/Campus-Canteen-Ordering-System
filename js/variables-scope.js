@@ -13,11 +13,11 @@ var canteenName="Campus Canteen";
 console.log(canteenName);
 
         </pre>
-
         <p><b>Description:</b>
         var is used to declare variables.
         It can be redeclared and updated.
         It has function scope.</p>
+
 
         <hr>
 

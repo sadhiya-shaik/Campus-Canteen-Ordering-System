@@ -82,7 +82,7 @@ const clearCartBtn = document.getElementById("clearCartBtn");
 clearCartBtn.addEventListener("click",function(){
     cart=[];
     alert(
-        "Your cart has been cleared"
+        "Your cart has been cleared" 
     );
     cartMessage.textContent="Your shopping cart has been cleared.";
     displayCart();
