@@ -1,38 +1,57 @@
+
 let cart = [];
 
 const cartItems = document.getElementById("cartItems");
 const cartCount = document.getElementById("cartCount");
 const cartTotal = document.getElementById("cartTotal");
 const cartMessage = document.getElementById("cartMessage");
-function displayCart(){
+
+
+function displayCart() {
+
     cartItems.innerHTML = "";
-    let totalAmount = 0;
+
+    let subtotal = 0;
     let totalQuantity = 0;
-    if(cart.lenth == 0){
-        cartItems.innerHTML = '<p>your cart is empty</p>'
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p>Your cart is empty</p>';
     }
-    cart.forEach(function (item, index){
-        totalAmount += item.price * item.quantity;
+
+    cart.forEach(function(item, index) {
+
+        subtotal += item.price * item.quantity;
         totalQuantity += item.quantity;
-        
+
         let row = document.createElement("div");
         row.className = "cart-row";
 
         let details = document.createElement("div");
+
         let name = document.createElement("strong");
         name.textContent = item.name;
+
         let quantity = document.createElement("small");
-        quantity.textContent = "₹" + item.price + "x" +item.quantity;
+        quantity.textContent = "₹" + item.price + " x " + item.quantity;
+
         details.appendChild(name);
         details.appendChild(quantity);
         row.appendChild(details);
         cartItems.appendChild(row);
-       
-    })
-    cartCount.textContent = totalQuantity + (totalQuantity === 1 ? " item" :" items")
-        
-    cartTotal.textContent = "₹" + totalAmount;
+
+    });
+
+    let gstRate = 5;
+    let gstAmount = (subtotal * gstRate) / 100;
+    let grandTotal = subtotal + gstAmount;
+
+    cartCount.textContent = totalQuantity +(totalQuantity === 1 ? " item" : " items");
+    document.getElementById("cartSubtotal").innerText ="₹" + subtotal.toFixed(2);
+    document.getElementById("cartGST").innerText ="₹" + gstAmount.toFixed(2);
+    cartTotal.innerText ="₹" + grandTotal.toFixed(2);
+
 }
+
 const addButtons = document.querySelectorAll(".add-btn");
 
 addButtons.forEach(function(button){
