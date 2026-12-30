@@ -1,3 +1,20 @@
+const cards = document.querySelectorAll(".food-card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+        card.classList.add("active");
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.classList.remove("active");
+    });
+
+});
+
+
+
+
 
 let cart = [];
 
@@ -108,3 +125,5 @@ clearCartBtn.addEventListener("click",function(){
 
 });
 displayCart();
+
+
