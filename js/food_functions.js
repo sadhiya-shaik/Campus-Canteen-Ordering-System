@@ -1,3 +1,5 @@
+console.log("Food Functions JS is running!");
+
 const cards = document.querySelectorAll(".food-card");
 
 cards.forEach(card => {
@@ -22,7 +24,9 @@ const cartItems = document.getElementById("cartItems");
 const cartCount = document.getElementById("cartCount");
 const cartTotal = document.getElementById("cartTotal");
 const cartMessage = document.getElementById("cartMessage");
-
+const orderBtn = document.getElementById("orderBtn");
+const clearCartBtn = document.getElementById("clearCartBtn");
+const headerCartCount = document.getElementById("headerCartCount");
 
 function displayCart() {
 
@@ -39,6 +43,7 @@ function displayCart() {
 
         subtotal += item.price * item.quantity;
         totalQuantity += item.quantity;
+        headerCartCount.textContent = totalQuantity;
 
         let row = document.createElement("div");
         row.className = "cart-row";
@@ -71,30 +76,38 @@ function displayCart() {
 
 const addButtons = document.querySelectorAll(".add-btn");
 
-addButtons.forEach(function(button){
-    button.addEventListener("click",function(){
+console.log("Number of buttons:", addButtons.length);
+
+addButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        console.log("Button clicked!");
+
         let foodName = button.dataset.name;
         let foodPrice = Number(button.dataset.price);
-        let existingItem = cart.find(function (item) {
+
+        let existingItem = cart.find(function(item) {
             return item.name === foodName;
         });
+
         if (existingItem) {
             existingItem.quantity++;
         }
-        else{
+        else {
             cart.push({
                 name: foodName,
                 price: foodPrice,
                 quantity: 1
             });
         }
-        alert(
-            foodName + " is added to your cart!"
-        )
-        cartMessage.textContent =
-            foodName + " added to your cart.";
+
+        console.log("Current cart:", cart);
+
         displayCart();
+
     });
+
 });
 
 orderBtn.addEventListener("click", function() {
@@ -123,7 +136,6 @@ orderBtn.addEventListener("click", function() {
     displayCart();
 });
 
-const clearCartBtn = document.getElementById("clearCartBtn");
 clearCartBtn.addEventListener("click",function(){
     cart=[];
     alert(
