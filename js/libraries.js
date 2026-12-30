@@ -9,7 +9,7 @@ const typewriter = new Typewriter(text,{
 typewriter.typeString("WELCOME TO RGUKT CANTEEN!")
 typewriter.pauseFor(1000)
 typewriter.deleteAll()
-typewriter.typeString("Order youe fav food..")
+typewriter.typeString("Order your fav food..")
 typewriter.pauseFor(1000)
 typewriter.deleteAll()
 typewriter.start()
