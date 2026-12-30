@@ -97,20 +97,29 @@ addButtons.forEach(function(button){
     });
 });
 
-const orderBtn = document.getElementById("orderBtn");
-orderBtn.addEventListener("click",function(){
-    let total = 0;
-    if(cart.length === 0){
-        cartMessage.textContent = "Add items to the cart before pacing an order."
+orderBtn.addEventListener("click", function() {
+
+    if (cart.length === 0) {
+        cartMessage.textContent =
+            "Add items to the cart before placing an order.";
+        return;
     }
-    cart.forEach(function(item){
+
+    let total = 0;
+
+    cart.forEach(function(item) {
         total += item.price * item.quantity;
     });
+
     confirm(
-        "Order has been placed successfully.\n Total amount : ₹" +total
+        "Order has been placed successfully.\nTotal amount: ₹" + total
     );
+
     cart = [];
-    cartMessage.textContent = "Order place successfully.\n Thank You!!"
+
+    cartMessage.textContent =
+        "Order placed successfully. Thank You!!";
+
     displayCart();
 });
 
